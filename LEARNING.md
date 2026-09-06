@@ -3,7 +3,7 @@
 
 - [YAML](#yaml)
 - [HTML pages](#html-pages)
-- [Code Chunks](#code-chunks)
+- [Code cells](#code-cells)
 - [Markdown Linebreaks](#markdown-linebreaks)
 - [Pipe](#pipe)
 - [Grouping](#grouping)
@@ -45,64 +45,68 @@ means.)
 
 ## HTML pages
 
-*Why standalone and embedded?* Typically, a HTML file has only the text
+*Why `embed-resources: true`?* Typically, a HTML file has only the text
 and semantic structure. Design specifications are in .css-files and
 figures are independent files in a subdirectory.
 
-Test it: change `embed-resources: true: true` to
-`embed-resources: false` and render. You see: Now a subdirectory
-`Project_NYCFlights_files` is created, but the output file in your
-browser looks the same. Put it back to `true` and render again, the
-folder will be removed. There are pro’s and con’s for both. An embedded
-HTML is nice because it is one file, you can email it and the recipient
-can view it. If you send the HTML file without embedded figures, the
-recipient will not see figures. However, if you create a collection of
-HTML files then many will use the same specification and embedding it in
-each HTML-file will be a waste of space! (Compare the HTML-file size
-with and without embedding.) If you commit your HTML file, such that
-instructors can see your progress in the output resource (next task)
-then all files need to be added and committed! With embedded resources
-this is easier – just one file. So, it is a good solution for a one-file
-HTML report. [Read
+Test it: change `embed-resources: true` to `embed-resources: false` and
+render. You see: Now a subdirectory `report_files` is created, but the
+output file in your browser looks the same. Put it back to `true` and
+render again, the folder will be removed. There are pro’s and con’s for
+both. An embedded HTML is nice because it is one file, you can email it
+and the recipient can view it. If you send the HTML file without
+embedded figures, the recipient will not see figures. However, if you
+create a collection of HTML files then many will use the same
+specification and embedding it in each HTML-file will be a waste of
+space! (Compare the HTML-file size with and without embedding.) If you
+commit your HTML file, such that instructors can see your progress in
+the output resource (next task) then all files need to be added and
+committed! With embedded resources this is easier – just one file. So,
+it is a good solution for a one-file HTML report. [Read
 more.](https://quarto.org/docs/output-formats/html-basics.html#self-contained)
 
-## Code Chunks
+## Code cells
 
-A code chunk starts with ```` ```{r} ```` and ends with ```` ``` ````.
+A code cell starts with ```` ```{r} ```` and ends with ```` ``` ````.
 Everythings inbetween is treated as `R` code when you render the Quarto
-Markdown file it with `quarto render`. Whenever the code produces some
-output, either output in the Console or graphics in the Plots tab, this
-will appear in the rendered document. (Later we will also use Quarto
-with `python` code, so chunks will appear as ```` ```{python} ````.)
+Markdown file it with `quarto render` in TERMINAL or by clicking the
+Preview button . Whenever the code produces some output, either output
+in the Console or graphics in the Plots tab, this will appear in the
+rendered document. (Quarto can also be used other languages like
+`python`. In this case cells will appear as ```` ```{python} ````.)
 
 The lines starting with `#|` are naturally treated as comments in `R`
 and `python` and ignored. However, because of the `|`, `quarto` will
-read them as *chunk options* or *cell attributes*. You see the chunk
-options for `label` and `message` in the chunk. Play with it! Try how
-the output looks when `message: true`. Read more about what other
-options are available in the [Quarto References: Code Cells:
-Knitr](https://quarto.org/docs/reference/cells/cells-knitr.html). (Knitr
-is the R package used by quarto for dynamic document generation. [Code
-Cells:
-jupyter](https://quarto.org/docs/reference/cells/cells-jupyter.html)
-similar but not that many options are available.) Try what `echo: false`
-would do!
+read them as *cell options* or *cell attributes*. You see the cell
+options for `label` and `message` in the cell. Play with it! Try how the
+output looks when `message: true`. Read more about what other options
+are available in the [Quarto References: Code Cells:
+Knitr](https://quarto.org/docs/reference/cells/cells-knitr.html). (Note:
+Knitr is the R package used by Quarto for dynamic document generation.
+[Code Cells:
+jupyter](https://quarto.org/docs/reference/cells/cells-jupyter.html) is
+the guide converting a jupyter notebook, which is common in the python
+world. It is similar but has not that many options.)  
+Try what `echo: false` would do!
 
-⚠️ **quarto runs code in a different environment!**  
-That means, all dataframes, variables, and packages you have loaded to
-work with in the Console are not available to `quarto` when it executes
+⚠️ **Quarto runs code in a different SESSION!**  
+That means, all dataframes, variables, and packages you have loaded
+while working in CONSOLE are not available to `quarto` when it executes
 the code while rendering the document! That is why we typically start
-with a chunk loading packages and data. You can think of rendering as
-quarto opening a new R session without anything loaded than base R. We
+with a cell loading packages and data. You can think of rendering as
+Quarto opening a new R session without anything loaded than base R. We
 need to specify everything in the document. This is how it should be for
 *reproducible research*! If `quarto` could access what is in your
 Console environment, we could not re-render the code when we (or someone
 else who clones our repository) opens it in a new R session.
 
-Note: Reproducibility can be further imporved by specifying which
-version of R and which packages are used. This is beyond our scope. In
-the end, reproducibility is an important technical but also *social*
-concept in a (research) community of practice.
+*How to debug my code when I have everthing ready in CONSOLE but
+rendering fails?*  
+Start with a clean R session, and execute the code cells one after the
+other to see where the error occurs. The savest way to do it is to
+restart R. In CONSOLE you find a button “↻” with description “Restart
+R”. You can also use the keyboard shortcut `Ctrl + Shift + F10` (for
+MacOS replace Ctrl with Cmd as usual.)
 
 ## Markdown Linebreaks
 
@@ -154,6 +158,6 @@ Another version of doing this is to add a line with
 `group_by(VARNAME) |>` before `summarize`. `group_by` adds some grouping
 information to the data frame which will then be taken into account by
 later operations. Older tidyverse code examples will use this operation.
-The results is the same. Having grouping information (unconsciously) in
-a dataframe objects can be a source of confusion. Therefore, the
+The result is the same. Having grouping information (unconsciously) in a
+dataframe objects can be a source of confusion. Therefore, the
 `.by = VARNAME` is now the default in tidyverse.

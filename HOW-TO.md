@@ -7,6 +7,8 @@
   together](#have-git-and-github-working-together)
 - [Clone your repository and move into the
   workflow](#clone-your-repository-and-move-into-the-workflow)
+- [Should I use AI to do this
+  Homework?](#should-i-use-ai-to-do-this-homework)
 - [Solutions for common problems](#solutions-for-common-problems)
 
 This is a generic explanation how to do a Homework Project in Data
@@ -240,6 +242,26 @@ instructions there.
   Now you have a repository with your Project Report on GitHub. Go to
   the website of your repository on GitHub and check that everything is
   there!
+
+## Should I use AI to do this Homework?
+
+Use it for learning. This Homework Project is intentionally not designed
+as an assignment which you need solve and hand in within a week. It
+mimics a real data science project but with much more guidance.
+
+Probably it is possible to have an AI agent do this Homework Project
+completely without you having to look at it. It is interesting to try
+this. However, if you use it just fulfilling requirements you will learn
+almost nothing about doing data science yourself. Further on, it is
+almost sure that your instructor will recognize that it is not your work
+and that you are not engaging with the content.
+
+Use AI in a way that makes you better in understanding what is happening
+and how data wrangling, visualization, and analysis is done.
+
+Finally: You have to take full responsibility of the content you deliver
+even if it is AI generated. If you do not know what you handed in, it
+has no value for no one.
 
 ## Solutions for common problems
 

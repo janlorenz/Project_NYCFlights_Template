@@ -1,34 +1,32 @@
 ---
-title: "Our practice project"
-author: "YOUR NAME HERE"
+title: "New York City Flights 2013"
+author: YOUR NAME HERE # Put your name here instead of this
 format:   
   html: # Below are some YAML configurations:
     embed-resources: true   # The html will have all figures embedded. 
-    number-sections: true
+    code-fold: true
 ---
 
 This Homework Project works with dataframes in the package `nycflights13` about flights, specifically a sample of domestic flights that departed from the three major New York City airports in 2013. 
 
-# Data overview
-
-## Package loading
+## Data overview
 
 ```{r}
 #| label: packages-data
-#| message: false  # We do not want to see the tidyverse loading flightgsmessage in our document
+#| message: false  # We do not want to see the tidyverse loading message in our document
 #| echo: false
 library(tidyverse)
 library(patchwork) # Install this package before. It helps to combine different plots.
 library(nycflights13)
 ```
 
-## Package overview
+The data package `nycflights13` package contains five tabular data frames. In total there is information about:
 
-- The data package `nycflights13` package contains five tabular data frames. In total there is information about:
-  - `r nrow(airlines)` **airlines**
-  - `r nrow(airports)` **airports**
-  - `r nrow(planes)` **planes**
-  - `r nrow(flights)` **flights**
+- `r nrow(airlines)` **airlines**
+- ?? **airports**
+- ?? **planes**
+- ?? **flights**
+- ?? **weather** observations
 
 
 The core dataframe `flights` has the following variables: 
@@ -42,21 +40,24 @@ Negative times represent early departures/arrivals.
 
 *Remove this text and continue the variable description.*
 
-# Basic data visualization
+## Basic data visualization
 
 ```{r}
 #| label: flightsorigin
-ggplot(data = flights, mapping = aes(x = origin)) +
-  geom_bar()
-```
-In the `flights` dataframe, the `EWR` variable has **120835** rows, the `JFK` 
- has **111279** rows, and the LGA airport has **104662** rows, resulting in a total of **`r nrow(flights)`** flights
 
-```{r}
-#| label: flightsdistance
 # remove this line and put your solution
 ```
 
+*Remove this text and write a sentence describing the insight from the graphic above.*
+
+
+```{r}
+#| label: flightsdistance
+
+# remove this line and put your solution
+```
+
+*Remove this text and write a sentence describing the insight from the graphic above.*
 
 ```{r}
 #| label: distributions
@@ -64,8 +65,7 @@ g1 <- ggplot(data = planes, mapping = aes(y = seats, x = 0)) +
   geom_point()
 g2 <- ggplot(data = planes, mapping = aes(y = seats)) +
   geom_boxplot()
-g3 <- ggplot(data = flights, mapping = aes(y = distance)) +
-  geom_histogram(binwidth = 50) # Make your solution into this line
+g3 <- ggplot() # Make your solution in line
 g1 + g2 + g3
 ```
 
@@ -89,7 +89,7 @@ g1 + g2 + g3
 ```
 
 
-# Data Wrangling
+## Data Wrangling
 
 ```{r}
 #| label: flightsaveragespeed
@@ -108,11 +108,29 @@ g1 + g2 + g3
 # remove this line and put your solution
 ```
 
-# Data Audit
+## Data Audit
+
+### Strange Airports
 
 ```{r}
 #| label: strangeairportlocations
 # remove this line and put your solution
 ```
+
+
+### A join puzzle
+
+Here we explore the number of rows when we compare left-joins with switched dataframes:     
+`flights |> left_join(airports, join_by(dest == faa))` and      
+`airports |> left_join(flights, join_by(faa == dest))`
+
+We have `r nrow(flights)` flights and `r nrow(airports)` airports. 
+
+If we left-join to `flights` the `airport` information of the flights destinations, we get the same number of `r flights |> left_join(airports, join_by(dest == faa)) |> nrow()` rows. 
+
+If we left-join to `airports` the `flights` having the airport as destination, we get `r airports |> left_join(flights, join_by(faa == dest)) |> nrow()` rows. These are more rows than in airports, because rows of airports are duplicated for each flight going to it as destination. But the number is even larger than the number of flights.
+
+Why do we have `r flights |> left_join(airports, join_by(dest == faa)) |> nrow() - airports |> left_join(flights, join_by(faa == dest)) |> nrow()` more rows in the second?
+
 
 

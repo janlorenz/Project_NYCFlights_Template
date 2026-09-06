@@ -19,9 +19,8 @@ are the **[INSTRUCTIONS](INSTRUCTIONS.md)**.
 
 No, need to study the [LICENSE](LICENSE.md) in detail now, **go ahead to
 the [INSTRUCTIONS](INSTRUCTIONS.md)!**  
-Consult the [LICENSE](LICENSE.md) if you want to use this project as a
-public repository in your data science portfolio to show to the outside
-world.
+Consult the LICENSE if you want to use this project as a public
+repository in your data science portfolio to show to the outside world.
 
 🧑 **For anyone else**
 
